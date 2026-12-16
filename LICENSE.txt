@@ -24,8 +24,8 @@ use it.
 
 4. Third-party software
    GitSwitch contains software by others, which stays under its own licenses,
-   among it Python, Tcl/Tk, libffi, zlib and the PyInstaller bootloader. The
-   texts are in THIRD-PARTY-LICENSES.txt, which comes with the download.
+   among it Python, Tcl/Tk, Rich, libffi, zlib and the PyInstaller bootloader.
+   The texts are in THIRD-PARTY-LICENSES.txt, which comes with the download.
    Nothing in these terms limits the rights those licenses give you.
    The download also contains Microsoft Distributable Code, which may only be
    used under the conditions printed in that file.

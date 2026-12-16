@@ -49,7 +49,8 @@
   table { width: 100%; margin-top: 18px; border-collapse: collapse; text-align: left; }
   th, td { padding: 9px 12px; border-bottom: 1px solid var(--line); vertical-align: top; overflow-wrap: anywhere; }
   th { font-weight: 600; }
-  th:first-child { padding-left: 0; }
+  th:first-child, td:first-child { padding-left: 0; }
+  #commands :is(th, td):first-child { white-space: nowrap; }
   .on { background: var(--active); }
 
   .questions { display: grid; grid-template-columns: 1fr 1fr; gap: 24px 48px; margin-top: 20px; }
@@ -69,6 +70,7 @@
 
   @media (max-width: 760px) {
     .hero { background-size: 100% calc(100% - 60px); }
+    nav { gap: 14px; font-size: .9rem; }
     .questions, .start { grid-template-columns: minmax(0, 1fr); gap: 20px; }
     section { padding-top: 38px; }
     th, td { padding: 8px 6px; font-size: .9rem; }
@@ -82,13 +84,14 @@
     <nav>
       <a class="brand" href="#"><img src="img/icon.png" alt="">GitSwitch</a>
       <a href="#features">Features</a>
+      <a href="#commands">Command line</a>
       <a href="#start">Get started</a>
     </nav>
     <h1>Switch Git between your GitHub accounts</h1>
     <p>GitSwitch changes your commit name and email, GitHub username and SSH key together, everywhere or in one repository.</p>
     <div class="get">
       <a class="button" href="https://github.com/gitswitch-app/gitswitch-app.github.io/releases/download/v1.0.0/GitSwitch-1.0.0.zip">Download GitSwitch 1.0.0</a>
-      <span>Free for 64-bit Windows, 7.7 MB. Needs Git.</span>
+      <span>Free for 64-bit Windows, 13.3 MB. Needs Git.</span>
     </div>
     <a class="shot" href="img/switch.png"><img src="img/switch.png" width="980" height="550" alt="The GitSwitch window with three demo accounts. The work account is active, and the status line lists the name, email, username and SSH key that were just set."></a>
   </div>
@@ -119,16 +122,34 @@
         <div><h3>Does GitHub accept my SSH key?</h3><p>Click <b>Test SSH</b>. GitHub answers with the username your connection belongs to.</p></div>
         <div><h3>What happens to my SSH config file?</h3><p>GitSwitch adds one marked block for github.com and keeps your other entries. It saves a backup copy before its first change.</p></div>
         <div><h3>Can it sign my commits?</h3><p>Yes, with an SSH signing key that you choose per account. Switching to an account without one clears the signing key and turns automatic signing off.</p></div>
-        <div><h3>What does it not do?</h3><p>It does not sign you in on github.com, create SSH keys or change commits you already made. Git may still ask you to sign in the first time you use an account over HTTPS.</p></div>
+        <div><h3>What does it not do?</h3><p>It does not sign you in on github.com or change commits you already made. Git may still ask you to sign in the first time you use an account over HTTPS.</p></div>
       </div>
+    </div>
+  </section>
+
+  <section id="commands">
+    <div class="wrap">
+      <h2>Prefer the command line?</h2>
+      <p>The download also has <code>gitswitch.exe</code>. It uses the same accounts as the desktop app, so you can use either one.</p>
+      <table>
+        <thead><tr><th scope="col">Command</th><th scope="col">What it does</th></tr></thead>
+        <tbody>
+          <tr><td><code>gitswitch</code></td><td>Shows the active account and lists all of them</td></tr>
+          <tr><td><code>gitswitch add work</code></td><td>Asks for the details of a new account named work</td></tr>
+          <tr><td><code>gitswitch use work</code></td><td>Switches everywhere; add <code>--local</code> to switch only the repository you are in</td></tr>
+          <tr><td><code>gitswitch keygen work</code></td><td>Creates an SSH key without a passphrase for that account and copies the public key, ready to add on GitHub</td></tr>
+          <tr><td><code>gitswitch test</code></td><td>Asks GitHub which account your SSH key belongs to</td></tr>
+        </tbody>
+      </table>
+      <p class="tested">Run <code>gitswitch --help</code> for the rest. To use it from any folder, add its folder to your PATH.</p>
     </div>
   </section>
 
   <div class="privacy">
     <div class="wrap">
       <h2>It never asks for a password or token</h2>
-      <p>GitSwitch saves your accounts as plain text on your computer, in <code>.gitswitch\profiles.json</code> in your user folder: names, emails, GitHub usernames and where your key files are. It does not copy the keys or read what is in them.</p>
-      <p>There is no GitSwitch account, tracking or update check. The app goes online only when you click <b>Test SSH</b>, and then it connects to github.com.</p>
+      <p>GitSwitch saves your accounts as plain text on your computer, in <code>.gitswitch\profiles.json</code> in your user folder: names, emails, GitHub usernames and where your key files are. It does not copy your private keys or read what is in them.</p>
+      <p>There is no GitSwitch account, tracking or update check. The app goes online only when you click <b>Test SSH</b> or run <code>gitswitch test</code>, and then it connects to github.com.</p>
     </div>
   </div>
 
@@ -138,7 +159,7 @@
       <div class="start">
         <ol>
           <li>Install <a href="https://git-scm.com/downloads/win">Git for Windows</a> if you don't have it. GitSwitch does not start without it.</li>
-          <li><a href="https://github.com/gitswitch-app/gitswitch-app.github.io/releases/download/v1.0.0/GitSwitch-1.0.0.zip">Download the zip</a>, unpack it and open <code>GitSwitchGUI.exe</code>. There is nothing to install.</li>
+          <li><a href="https://github.com/gitswitch-app/gitswitch-app.github.io/releases/download/v1.0.0/GitSwitch-1.0.0.zip">Download the zip</a>, unpack it and open <code>GitSwitchGUI.exe</code>, the desktop app. There is nothing to install.</li>
           <li>GitSwitch is not code-signed, so Windows SmartScreen may say it protected your PC from an unrecognized app. To continue, choose <b>More info</b>, then <b>Run anyway</b>.</li>
           <li>Add your accounts, starting with the one you use now. Switching replaces the name and email in your Git settings, so this is how you get back.</li>
           <li>Pick an account and click <b>Switch globally</b>.</li>
