@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GitSwitch: switch Git between your GitHub accounts on Windows</title>
+<meta name="description" content="A free Windows app that switches your commit name and email, GitHub username and SSH key together, everywhere or in one repository.">
+<link rel="icon" href="img/icon.png">
+<style>
+  /* Colors come from the app icon (indigo and white) and the app's active row (green). */
+  :root {
+    --indigo: #4a55c7;
+    --night: #272d6e;
+    --ink: #23263f;
+    --mist: #eef0fb;
+    --line: #cfd3f0;
+    --active: #e6f4ea;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 16px/1.55 "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif; color: var(--ink); background: #fff; }
+  .wrap { width: min(980px, 100% - 40px); margin-inline: auto; }
+  h1, h2, h3, p { margin: 0; }
+  h1, h2 { font-family: "Segoe UI Variable Display", "Segoe UI", system-ui, sans-serif; font-weight: 600; line-height: 1.15; letter-spacing: -.015em; text-wrap: balance; }
+  h1 { font-size: clamp(1.9rem, 4vw, 2.5rem); }
+  h2 { font-size: 1.55rem; }
+  h3 { font-size: 1rem; font-weight: 600; }
+  p { max-width: 68ch; }
+  a { color: var(--indigo); text-underline-offset: 3px; }
+  :focus-visible { outline: 3px solid var(--night); outline-offset: 3px; }
+  code { font-family: Consolas, ui-monospace, monospace; font-size: .94em; overflow-wrap: anywhere; }
+  img { display: block; max-width: 100%; height: auto; }
+
+  .hero { background: linear-gradient(var(--indigo) 0 0) no-repeat 0 0 / 100% calc(100% - 120px); color: #fff; }
+  .hero a { color: #fff; }
+  .hero :focus-visible { outline-color: #fff; }
+  nav { display: flex; align-items: center; gap: 22px; padding: 12px 0; }
+  .brand { display: flex; align-items: center; gap: 9px; margin-right: auto; font-weight: 600; font-size: 1.1rem; text-decoration: none; }
+  .brand img { width: 30px; height: 30px; border-radius: 7px; box-shadow: 0 0 0 1px #fff; }
+  .hero h1 { margin-top: 16px; }
+  .hero h1 + p { margin-top: 10px; }
+  .get { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 18px; margin: 18px 0 24px; }
+  .hero .button { padding: 10px 18px; border-radius: 5px; background: #fff; color: var(--night); font-weight: 600; text-decoration: none; }
+  .hero .button:hover { background: var(--mist); }
+  .shot img { border: 1px solid var(--line); border-radius: 8px; }
+
+  section { padding-top: 48px; }
+  h2 + p { margin-top: 8px; }
+
+  table { width: 100%; margin-top: 18px; border-collapse: collapse; text-align: left; }
+  th, td { padding: 9px 12px; border-bottom: 1px solid var(--line); vertical-align: top; overflow-wrap: anywhere; }
+  th { font-weight: 600; }
+  th:first-child { padding-left: 0; }
+  .on { background: var(--active); }
+
+  .questions { display: grid; grid-template-columns: 1fr 1fr; gap: 24px 48px; margin-top: 20px; }
+  .questions p { margin-top: 3px; }
+
+  .privacy { margin-top: 52px; padding: 32px 0; background: var(--mist); }
+  .privacy p + p { margin-top: 10px; }
+
+  .start { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 440px); gap: 40px; align-items: start; margin-top: 14px; }
+  .start ol { margin: 0; padding-left: 1.3em; }
+  .start li { padding: 0 0 10px 4px; }
+
+  .tested { margin-top: 12px; }
+
+  footer { margin-top: 48px; padding: 24px 0 32px; border-top: 1px solid var(--line); font-size: .9rem; }
+  footer p + p { margin-top: 6px; }
+
+  @media (max-width: 760px) {
+    .hero { background-size: 100% calc(100% - 60px); }
+    .questions, .start { grid-template-columns: minmax(0, 1fr); gap: 20px; }
+    section { padding-top: 38px; }
+    th, td { padding: 8px 6px; font-size: .9rem; }
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <nav>
+      <a class="brand" href="#"><img src="img/icon.png" alt="">GitSwitch</a>
+      <a href="#features">Features</a>
+      <a href="#start">Get started</a>
+    </nav>
+    <h1>Switch Git between your GitHub accounts</h1>
+    <p>GitSwitch changes your commit name and email, GitHub username and SSH key together, everywhere or in one repository.</p>
+    <div class="get">
+      <a class="button" href="https://github.com/gitswitch-app/gitswitch-app.github.io/releases/download/v1.0.0/GitSwitch-1.0.0.zip">Download GitSwitch 1.0.0</a>
+      <span>Free for 64-bit Windows, 7.7 MB. Needs Git.</span>
+    </div>
+    <a class="shot" href="img/switch.png"><img src="img/switch.png" width="980" height="550" alt="The GitSwitch window with three demo accounts. The work account is active, and the status line lists the name, email, username and SSH key that were just set."></a>
+  </div>
+</header>
+
+<main>
+  <section>
+    <div class="wrap">
+      <h2>What one switch changes</h2>
+      <p>Pick an account and click <b>Switch globally</b>. These settings change together, so you don't push work commits with your private email.</p>
+      <table>
+        <thead><tr><th scope="col">Setting</th><th scope="col">Before: personal</th><th scope="col" class="on">After: work</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Commit email</th><td>alex@<wbr>example.com</td><td class="on">alex.doe@<wbr>work.example</td></tr>
+          <tr><th scope="row">GitHub username for HTTPS</th><td>alexdoe-demo-home</td><td class="on">alexdoe-demo-work</td></tr>
+          <tr><th scope="row">SSH key for github.com</th><td>id_ed25519_<wbr>personal</td><td class="on">id_ed25519_<wbr>work</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="features">
+    <div class="wrap">
+      <h2>Questions you may have</h2>
+      <div class="questions">
+        <div><h3>Which account am I using now?</h3><p>The top of the window shows the account you last switched to, and the name, email, GitHub username and SSH key now in your global settings.</p></div>
+        <div><h3>Can one repository use another account?</h3><p>Yes. Click <b>Apply to a repo</b> and choose its folder. Only that repository's own Git settings change.</p></div>
+        <div><h3>Does GitHub accept my SSH key?</h3><p>Click <b>Test SSH</b>. GitHub answers with the username your connection belongs to.</p></div>
+        <div><h3>What happens to my SSH config file?</h3><p>GitSwitch adds one marked block for github.com and keeps your other entries. It saves a backup copy before its first change.</p></div>
+        <div><h3>Can it sign my commits?</h3><p>Yes, with an SSH signing key that you choose per account. Switching to an account without one clears the signing key and turns automatic signing off.</p></div>
+        <div><h3>What does it not do?</h3><p>It does not sign you in on github.com, create SSH keys or change commits you already made. Git may still ask you to sign in the first time you use an account over HTTPS.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="privacy">
+    <div class="wrap">
+      <h2>It never asks for a password or token</h2>
+      <p>GitSwitch saves your accounts as plain text on your computer, in <code>.gitswitch\profiles.json</code> in your user folder: names, emails, GitHub usernames and where your key files are. It does not copy the keys or read what is in them.</p>
+      <p>There is no GitSwitch account, tracking or update check. The app goes online only when you click <b>Test SSH</b>, and then it connects to github.com.</p>
+    </div>
+  </div>
+
+  <section id="start">
+    <div class="wrap">
+      <h2>Get started</h2>
+      <div class="start">
+        <ol>
+          <li>Install <a href="https://git-scm.com/downloads/win">Git for Windows</a> if you don't have it. GitSwitch does not start without it.</li>
+          <li><a href="https://github.com/gitswitch-app/gitswitch-app.github.io/releases/download/v1.0.0/GitSwitch-1.0.0.zip">Download the zip</a>, unpack it and open <code>GitSwitchGUI.exe</code>. There is nothing to install.</li>
+          <li>GitSwitch is not code-signed, so Windows SmartScreen may say it protected your PC from an unrecognized app. To continue, choose <b>More info</b>, then <b>Run anyway</b>.</li>
+          <li>Add your accounts, starting with the one you use now. Switching replaces the name and email in your Git settings, so this is how you get back.</li>
+          <li>Pick an account and click <b>Switch globally</b>.</li>
+        </ol>
+        <a class="shot" href="img/account.png"><img src="img/account.png" loading="lazy" width="526" height="349" alt="The account form with fields for profile name, your name, email, GitHub username, SSH key and signing key"></a>
+      </div>
+      <p class="tested">Tested on Windows 11.</p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>GitSwitch is free to use at home and at work, under the <a href="LICENSE.txt">GitSwitch license</a>. It includes Python, Tcl/Tk and other software under their own licenses; the texts are in the download.</p>
+    <p><a href="https://github.com/gitswitch-app/gitswitch-app.github.io/releases">All versions</a>, or <a href="https://github.com/gitswitch-app/gitswitch-app.github.io/issues">report a problem</a>.</p>
+    <p>GitSwitch is not affiliated with GitHub or the Git project.</p>
+  </div>
+</footer>
+
+</body>
+</html>

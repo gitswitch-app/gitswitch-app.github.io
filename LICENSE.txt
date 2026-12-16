@@ -1,0 +1,50 @@
+GitSwitch License
+
+Copyright (c) 2026 GitSwitch. All rights reserved.
+
+By using GitSwitch you accept these terms. If you do not accept them, do not
+use it.
+
+1. What you may do
+   You may install and use GitSwitch free of charge, at home and at work, on
+   any number of computers. You may pass on the download complete and
+   unchanged, free of charge, with this file.
+
+2. What you may not do
+   You may not sell or rent GitSwitch, offer it as part of a paid product,
+   distribute changed copies of it, or remove this license or the notices in
+   it. You may not decompile or reverse engineer GitSwitch itself, except where
+   the law allows this regardless of these terms, and except for the
+   third-party software described in section 4.
+
+3. The settings it changes
+   GitSwitch changes the Git and SSH settings of your user account, and of the
+   repositories you choose, when you tell it to. You are responsible for having
+   the right to use the accounts and keys that you enter.
+
+4. Third-party software
+   GitSwitch contains software by others, which stays under its own licenses,
+   among it Python, Tcl/Tk, libffi, zlib and the PyInstaller bootloader. The
+   texts are in THIRD-PARTY-LICENSES.txt, which comes with the download.
+   Nothing in these terms limits the rights those licenses give you.
+   The download also contains Microsoft Distributable Code, which may only be
+   used under the conditions printed in that file.
+
+5. No warranty
+   GitSwitch is provided "as is", without warranty or condition of any kind,
+   express or implied, including title, non-infringement, merchantability and
+   fitness for a particular purpose. This also applies on behalf of all
+   contributors to the third-party software.
+
+6. Liability
+   As far as the law allows, neither GitSwitch nor any contributor to the
+   third-party software is liable for damages of any kind, direct, indirect,
+   special, incidental or consequential, including lost data or profits, that
+   arise from using GitSwitch or being unable to use it.
+
+7. End of the license
+   Your rights under this license end if you break its terms. Sections 3 to 6
+   stay in force.
+
+Git and GitHub are trademarks of their respective owners. GitSwitch is not
+affiliated with or endorsed by GitHub, Inc. or the Git project.

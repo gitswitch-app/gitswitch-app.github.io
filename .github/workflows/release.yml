@@ -1,0 +1,15 @@
+# Pushing a tag such as v1.0.0 opens a draft release; the download is added to it before it is published.
+name: Release
+on:
+  push:
+    tags: ['v*']
+permissions:
+  contents: write
+jobs:
+  draft:
+    runs-on: ubuntu-latest
+    steps:
+      - run: gh release create "$TAG" --repo "$GITHUB_REPOSITORY" --title "GitSwitch ${TAG#v}" --notes "" --draft --verify-tag
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.ref_name }}
