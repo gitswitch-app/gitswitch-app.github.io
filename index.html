@@ -17,13 +17,13 @@
     --active: #e6f4ea;
   }
   * { box-sizing: border-box; }
-  body { margin: 0; font: 16px/1.55 "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif; color: var(--ink); background: #fff; }
-  .wrap { width: min(980px, 100% - 40px); margin-inline: auto; }
+  body { margin: 0; font: 15px/1.55 "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif; color: var(--ink); background: #fff; }
+  .wrap { width: min(820px, 100% - 40px); margin-inline: auto; }
   h1, h2, h3, p { margin: 0; }
   h1, h2 { font-family: "Segoe UI Variable Display", "Segoe UI", system-ui, sans-serif; font-weight: 600; line-height: 1.15; letter-spacing: -.015em; text-wrap: balance; }
-  h1 { font-size: clamp(1.9rem, 4vw, 2.5rem); }
-  h2 { font-size: 1.55rem; }
-  h3 { font-size: 1rem; font-weight: 600; }
+  h1 { font-size: clamp(1.6rem, 4vw, 2rem); }
+  h2 { font-size: 1.3rem; }
+  h3 { font-size: .95rem; font-weight: 600; }
   p { max-width: 68ch; }
   a { color: var(--indigo); text-underline-offset: 3px; }
   :focus-visible { outline: 3px solid var(--night); outline-offset: 3px; }
@@ -34,8 +34,8 @@
   .hero a { color: #fff; }
   .hero :focus-visible { outline-color: #fff; }
   nav { display: flex; align-items: center; gap: 22px; padding: 12px 0; }
-  .brand { display: flex; align-items: center; gap: 9px; margin-right: auto; font-weight: 600; font-size: 1.1rem; text-decoration: none; }
-  .brand img { width: 30px; height: 30px; border-radius: 7px; box-shadow: 0 0 0 1px #fff; }
+  .brand { display: flex; align-items: center; gap: 9px; margin-right: auto; font-weight: 600; font-size: 1.05rem; text-decoration: none; }
+  .brand img { width: 26px; height: 26px; border-radius: 7px; box-shadow: 0 0 0 1px #fff; }
   .hero h1 { margin-top: 16px; }
   .hero h1 + p { margin-top: 10px; }
   .get { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 18px; margin: 18px 0 24px; }
@@ -59,18 +59,19 @@
   .privacy { margin-top: 52px; padding: 32px 0; background: var(--mist); }
   .privacy p + p { margin-top: 10px; }
 
-  .start { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 440px); gap: 40px; align-items: start; margin-top: 14px; }
+  .start { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 340px); gap: 36px; align-items: start; margin-top: 14px; }
   .start ol { margin: 0; padding-left: 1.3em; }
   .start li { padding: 0 0 10px 4px; }
 
   .tested { margin-top: 12px; }
 
-  footer { margin-top: 48px; padding: 24px 0 32px; border-top: 1px solid var(--line); font-size: .9rem; }
+  footer { margin-top: 48px; padding: 24px 0 32px; border-top: 1px solid var(--line); font-size: .85rem; }
   footer p + p { margin-top: 6px; }
 
   @media (max-width: 760px) {
     .hero { background-size: 100% calc(100% - 60px); }
-    nav { gap: 14px; font-size: .9rem; }
+    nav { flex-wrap: wrap; gap: 6px 18px; }
+    .brand { flex-basis: 100%; }
     .questions, .start { grid-template-columns: minmax(0, 1fr); gap: 20px; }
     section { padding-top: 38px; }
     th, td { padding: 8px 6px; font-size: .9rem; }
